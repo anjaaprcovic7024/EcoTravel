@@ -1,0 +1,7 @@
+com/ecotravel/auth/service/AuthService.class
+com/ecotravel/auth/repository/UserRepository.class
+com/ecotravel/auth/dto/AuthValidationResponseDTO.class
+com/ecotravel/auth/controller/AuthController.class
+com/ecotravel/auth/model/User.class
+com/ecotravel/auth/AuthServiceApplication.class
+com/ecotravel/auth/model/Role.class

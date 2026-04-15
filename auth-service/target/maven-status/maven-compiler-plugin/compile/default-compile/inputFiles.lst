@@ -1,0 +1,7 @@
+/Users/boriszivanovic/Documents/GitHub/programiranje_sistema/ps-project-2025-26-lstoiljkovic_aaprcovic_bzivanovic/auth-service/src/main/java/com/ecotravel/auth/AuthServiceApplication.java
+/Users/boriszivanovic/Documents/GitHub/programiranje_sistema/ps-project-2025-26-lstoiljkovic_aaprcovic_bzivanovic/auth-service/src/main/java/com/ecotravel/auth/controller/AuthController.java
+/Users/boriszivanovic/Documents/GitHub/programiranje_sistema/ps-project-2025-26-lstoiljkovic_aaprcovic_bzivanovic/auth-service/src/main/java/com/ecotravel/auth/dto/AuthValidationResponseDTO.java
+/Users/boriszivanovic/Documents/GitHub/programiranje_sistema/ps-project-2025-26-lstoiljkovic_aaprcovic_bzivanovic/auth-service/src/main/java/com/ecotravel/auth/model/Role.java
+/Users/boriszivanovic/Documents/GitHub/programiranje_sistema/ps-project-2025-26-lstoiljkovic_aaprcovic_bzivanovic/auth-service/src/main/java/com/ecotravel/auth/model/User.java
+/Users/boriszivanovic/Documents/GitHub/programiranje_sistema/ps-project-2025-26-lstoiljkovic_aaprcovic_bzivanovic/auth-service/src/main/java/com/ecotravel/auth/repository/UserRepository.java
+/Users/boriszivanovic/Documents/GitHub/programiranje_sistema/ps-project-2025-26-lstoiljkovic_aaprcovic_bzivanovic/auth-service/src/main/java/com/ecotravel/auth/service/AuthService.java
