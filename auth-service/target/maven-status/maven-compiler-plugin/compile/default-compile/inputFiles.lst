@@ -1,0 +1,8 @@
+/Users/boriszivanovic/Documents/GitHub/programiranje_sistema/ps-project-2025-26-lstoiljkovic_aaprcovic_bzivanovic/auth-service/src/main/java/com/example/authservice/AuthServiceApplication.java
+/Users/boriszivanovic/Documents/GitHub/programiranje_sistema/ps-project-2025-26-lstoiljkovic_aaprcovic_bzivanovic/auth-service/src/main/java/com/example/authservice/controller/AuthController.java
+/Users/boriszivanovic/Documents/GitHub/programiranje_sistema/ps-project-2025-26-lstoiljkovic_aaprcovic_bzivanovic/auth-service/src/main/java/com/example/authservice/dto/AuthResponseDTO.java
+/Users/boriszivanovic/Documents/GitHub/programiranje_sistema/ps-project-2025-26-lstoiljkovic_aaprcovic_bzivanovic/auth-service/src/main/java/com/example/authservice/model/Role.java
+/Users/boriszivanovic/Documents/GitHub/programiranje_sistema/ps-project-2025-26-lstoiljkovic_aaprcovic_bzivanovic/auth-service/src/main/java/com/example/authservice/model/User.java
+/Users/boriszivanovic/Documents/GitHub/programiranje_sistema/ps-project-2025-26-lstoiljkovic_aaprcovic_bzivanovic/auth-service/src/main/java/com/example/authservice/repository/RoleRepository.java
+/Users/boriszivanovic/Documents/GitHub/programiranje_sistema/ps-project-2025-26-lstoiljkovic_aaprcovic_bzivanovic/auth-service/src/main/java/com/example/authservice/repository/UserRepository.java
+/Users/boriszivanovic/Documents/GitHub/programiranje_sistema/ps-project-2025-26-lstoiljkovic_aaprcovic_bzivanovic/auth-service/src/main/java/com/example/authservice/service/AuthService.java
