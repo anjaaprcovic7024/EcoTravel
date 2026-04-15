@@ -1,8 +1,7 @@
-com/example/authservice/repository/UserRepository.class
-com/example/authservice/repository/RoleRepository.class
-com/example/authservice/controller/AuthController.class
-com/example/authservice/model/Role.class
-com/example/authservice/model/User.class
-com/example/authservice/AuthServiceApplication.class
-com/example/authservice/service/AuthService.class
-com/example/authservice/dto/AuthResponseDTO.class
+com/ecotravel/auth/service/AuthService.class
+com/ecotravel/auth/repository/UserRepository.class
+com/ecotravel/auth/dto/AuthValidationResponseDTO.class
+com/ecotravel/auth/controller/AuthController.class
+com/ecotravel/auth/model/User.class
+com/ecotravel/auth/AuthServiceApplication.class
+com/ecotravel/auth/model/Role.class

@@ -1,7 +1,14 @@
 INSERT INTO roles (name) VALUES ('ADMIN');
 INSERT INTO roles (name) VALUES ('GUEST');
 INSERT INTO roles (name) VALUES ('GUIDE');
+INSERT INTO roles (name) VALUES ('WORKER');
 
-INSERT INTO users (username, api_key, role_id) VALUES ('admin', 'admin-api-key-2025', 1);
-INSERT INTO users (username, api_key, role_id) VALUES ('guest1', 'guest-api-key-2025', 2);
-INSERT INTO users (username, api_key, role_id) VALUES ('guide1', 'guide-api-key-2025', 3);
+INSERT INTO users (username, api_key) VALUES ('admin', 'admin-key-123');
+INSERT INTO users (username, api_key) VALUES ('guest1', 'guest-key-456');
+INSERT INTO users (username, api_key) VALUES ('guide1', 'guide-key-789');
+INSERT INTO users (username, api_key) VALUES ('worker1', 'worker-key-321');
+
+INSERT INTO user_roles (user_id, role_id) VALUES (1, 1);
+INSERT INTO user_roles (user_id, role_id) VALUES (2, 2);
+INSERT INTO user_roles (user_id, role_id) VALUES (3, 3);
+INSERT INTO user_roles (user_id, role_id) VALUES (4, 4);

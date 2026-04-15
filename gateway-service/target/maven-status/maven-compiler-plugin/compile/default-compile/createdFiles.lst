@@ -1,6 +1,4 @@
-com/example/gatewayservice/config/RateLimitConfig.class
-com/example/gatewayservice/filter/RateLimitFilter.class
-com/example/gatewayservice/dto/AuthResponseDTO.class
-com/example/gatewayservice/config/WebClientConfig.class
-com/example/gatewayservice/filter/AuthFilter.class
-com/example/gatewayservice/GatewayServiceApplication.class
+com/ecotravel/gateway/filter/GlobalAuthFilter.class
+com/ecotravel/gateway/GatewayServiceApplication.class
+com/ecotravel/gateway/filter/RateLimitFilter.class
+com/ecotravel/gateway/filter/AuthValidationResponse.class
