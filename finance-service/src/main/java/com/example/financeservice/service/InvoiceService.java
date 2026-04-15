@@ -15,6 +15,7 @@ import com.example.financeservice.repository.TaxRateRepository;
 import com.example.financeservice.strategy.TaxCalculationContext;
 import com.example.financeservice.utils.DtoConverter;
 import lombok.RequiredArgsConstructor;
+import org.springframework.cloud.context.config.annotation.RefreshScope;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -26,6 +27,7 @@ import java.util.List;
 
 @Service
 @RequiredArgsConstructor
+@RefreshScope
 public class InvoiceService {
 
     private final InvoiceRepository invoiceRepository;
