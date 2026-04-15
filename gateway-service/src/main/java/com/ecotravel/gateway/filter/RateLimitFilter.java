@@ -13,11 +13,6 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicInteger;
 
-/**
- * jednostavan in-memory rate limiter po IP adresi, allternativa
- * redis rate limiteru ne zahtjeva dodatnu infrastrukturu.
- * limit je 30 zahtjeva po 10 sekundi po adresi.
- */
 @Component
 @Slf4j
 public class RateLimitFilter implements GlobalFilter, Ordered {
