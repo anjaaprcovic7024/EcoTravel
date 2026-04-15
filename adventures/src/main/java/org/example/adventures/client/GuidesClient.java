@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 import java.util.List;
 
-@FeignClient(name = "guides-service", url = "http://localhost:8086")
+@FeignClient(name = "guides-service", url = "http://localhost:8087")
 public interface GuidesClient {
 
     @GetMapping("/api/guides")
