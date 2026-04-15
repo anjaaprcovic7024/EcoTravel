@@ -7,6 +7,9 @@
         <option value="$PROJECT_DIR$/units/pom.xml" />
         <option value="$PROJECT_DIR$/acommodation/pom.xml" />
         <option value="$PROJECT_DIR$/accommodation/pom.xml" />
+        <option value="$PROJECT_DIR$/auth-service/pom.xml" />
+        <option value="$PROJECT_DIR$/gateway-service/pom.xml" />
+        <option value="$PROJECT_DIR$/config-server/pom.xml" />
       </list>
     </option>
   </component>
