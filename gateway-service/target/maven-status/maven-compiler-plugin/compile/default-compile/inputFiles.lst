@@ -1,0 +1,4 @@
+/Users/boriszivanovic/Documents/GitHub/programiranje_sistema/ps-project-2025-26-lstoiljkovic_aaprcovic_bzivanovic/gateway-service/src/main/java/com/ecotravel/gateway/GatewayServiceApplication.java
+/Users/boriszivanovic/Documents/GitHub/programiranje_sistema/ps-project-2025-26-lstoiljkovic_aaprcovic_bzivanovic/gateway-service/src/main/java/com/ecotravel/gateway/filter/AuthValidationResponse.java
+/Users/boriszivanovic/Documents/GitHub/programiranje_sistema/ps-project-2025-26-lstoiljkovic_aaprcovic_bzivanovic/gateway-service/src/main/java/com/ecotravel/gateway/filter/GlobalAuthFilter.java
+/Users/boriszivanovic/Documents/GitHub/programiranje_sistema/ps-project-2025-26-lstoiljkovic_aaprcovic_bzivanovic/gateway-service/src/main/java/com/ecotravel/gateway/filter/RateLimitFilter.java
