@@ -1,15 +1,14 @@
 package org.example.guides.model;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 
 import java.util.List;
 
 @Entity
 @Table(name="guides")
-@Data
+@Getter
+@Setter
 @NoArgsConstructor
 @AllArgsConstructor
 public class GuideProfile {
@@ -24,8 +23,10 @@ public class GuideProfile {
     private String lastName;
     private String bio;
     private Double rating;
+    private String email;
+    private String phone;
 
-    @OneToMany(mappedBy ="guide", fetch = FetchType.EAGER, cascade = CascadeType.ALL)
+    @OneToMany(mappedBy ="guide", fetch = FetchType.LAZY, cascade = CascadeType.ALL)
     private List<Certification> certifications;
 
     @ManyToMany(fetch = FetchType.EAGER)
