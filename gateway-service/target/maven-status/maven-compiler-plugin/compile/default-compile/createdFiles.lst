@@ -1,4 +1,0 @@
-com/ecotravel/gateway/filter/GlobalAuthFilter.class
-com/ecotravel/gateway/GatewayServiceApplication.class
-com/ecotravel/gateway/filter/RateLimitFilter.class
-com/ecotravel/gateway/filter/AuthValidationResponse.class

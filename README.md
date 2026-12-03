@@ -1,126 +1,73 @@
-# EcoTravel Microservices Platform
+# EcoTravel
 
-Platforma za ekološki turizam razvijena u okviru predmeta **Programiranje Sistema** na RAF-u. Sistem omogućava kompletno upravljanje eco-friendly smještajem, rezervacijama, avanturističkim turama i vodičima.
+A microservices platform for eco-tourism agencies: eco-friendly accommodation (tents, cabins, treehouses, glamping, eco lodges), bookings, invoicing, outdoor adventures, tour guides and property maintenance.
 
-## O projektu
+Built as a three-person team project for the **Systems Programming** course at the School of Computing (RAF), Union University, Belgrade.
 
-EcoTravel je zamišljen kao sistem za manje turističke agencije koje nude ekološki odgovoran smještaj (šatori, kolibe, treehouse, glamping, eco lodge) i avanturističke aktivnosti u prirodi. Platforma pokriva:
+> Detailed description in Serbian: [README.sr.md](README.sr.md)
 
-- Upravljanje smještajnim jedinicama sa dinamičkim cijenama
-- Kompletni booking flow sa politikama otkazivanja
-- Fakturisanje sa različitim poreskim stopama za eco-friendly smještaj
-- Organizaciju avantura sa sistemom ocjenjivanja
-- Evidenciju vodiča sa sertifikatima
-- Održavanje smještajnih objekata
+## Architecture
 
-## Servisi - detaljan opis
+```mermaid
+flowchart LR
+    C[Client] -->|X-API-KEY| G[Gateway :8080]
+    G -->|validate key| A[Auth :8083]
+    G --> ACC[Accommodation :8081]
+    G --> M[Maintenance :8082]
+    G --> B[Booking :8084]
+    G --> F[Finance :8085]
+    G --> ADV[Adventures :8086]
+    G --> GU[Guides :8087]
+    ADV -->|OpenFeign| GU
+    CS[Config Server :8888] -.config.-> G & A & ACC & M & B & F & ADV & GU
+```
 
-### Config Server (:8888)
-Centralizovana konfiguracija za sve mikroservise. Omogućava promjenu konfiguracije bez restarta servisa.
+| Service | Port | Responsibility |
+|---|---|---|
+| Config Server | 8888 | Centralized configuration for all services |
+| Gateway | 8080 | Single entry point: routing, API key auth, rate limiting (30 req / 10 s per IP), `X-Trace-Id` tracing |
+| Auth | 8083 | API key validation and roles |
+| Accommodation | 8081 | Units, facilities, seasonal price tiers, availability calendar, dynamic price calculation |
+| Maintenance | 8082 | Workers, maintenance tasks, work orders, Strategy pattern for task priority |
+| Booking | 8084 | Guests (regular and corporate), booking lifecycle, cancellation policies and refunds, status history |
+| Finance | 8085 | Invoices, transactions, payment methods, tax calculation via Strategy pattern |
+| Adventures | 8086 | Adventures, categories, time slots, reviews, gear requirements |
+| Guides | 8087 | Guide profiles, certifications, languages |
 
-### Gateway Service (:8080)
-Jedina ulazna tačka u sistem. Funkcionalnosti:
-- **Rutiranje** - prosljeđuje zahtjeve odgovarajućim servisima
-- **Autentifikacija** - validira API ključeve preko Auth servisa
-- **Rate Limiting** - ograničava broj zahtjeva (30 req/10s po IP adresi)
-- **Tracing** - dodaje X-Trace-Id svakom zahtjevu za praćenje kroz sistem
+## Tech stack
 
-### Auth Service (:8083)
-Autentifikacija korisnika putem API ključeva.
-- Validacija `X-API-KEY` headera
-- Podrška za role (ADMIN, USER)
-- Gateway poziva ovaj servis za svaki zaštićeni endpoint
+Java 21, Spring Boot 3.4, Spring Cloud (Config, Gateway, OpenFeign), Resilience4j circuit breakers, Spring Data JPA, H2 (in-memory), Lombok, springdoc OpenAPI / Swagger UI, Maven.
 
-### Accommodation Service (:8081)
-Upravljanje smještajnim jedinicama.
+## My part
 
-**Entiteti:**
-- **Unit** - smještajna jedinica (SATOR, KOLIBA, TREEHOUSE, GLAMPING, ECO_LODGE)
-- **Facility** - sadržaji (WiFi, parking, bazen...) sa dodatnom cijenom
-- **PriceTier** - sezonske cijene sa multiplierom
-- **AvailabilityCalendar** - kalendar zauzetosti
+I built the **Accommodation** and **Maintenance** services and worked on the shared infrastructure (Auth, Gateway, Config Server):
 
-**Funkcionalnosti:**
-- CRUD operacije za smještajne jedinice
-- Dinamički izračun cijene (bazna cijena × sezonski multiplier + dodaci)
-- Provjera i blokiranje dostupnosti (rezervacija, održavanje, vlasnik)
-- Filtriranje po tipu, gradu, maksimalnoj cijeni
+- Accommodation: unit management, facilities, seasonal pricing (base price × season multiplier + extras), availability blocking for reservations, maintenance and owner use, filtering by type, city and max price
+- Maintenance: workers by specialty, work orders (PENDING → IN_PROGRESS → COMPLETED), task prioritization with the Strategy pattern
 
-### Maintenance Service (:8082)
-Održavanje smještajnih objekata.
+Booking, Finance and the Auth/Gateway core were built by Boris Živanović; Adventures and Guides by Luka Stoiljković.
 
-**Entiteti:**
-- **Worker** - radnici (CLEANER, ELECTRICIAN, PLUMBER, HVAC, HANDYMAN)
-- **MaintenanceTask** - tipovi zadataka sa procijenjenim trajanjem
-- **WorkOrder** - radni nalozi (PENDING → IN_PROGRESS → COMPLETED)
+## Running locally
 
-**Funkcionalnosti:**
-- Kreiranje radnih naloga za smještajne jedinice
-- Dodjeljivanje radnika po specijalnosti
-- Praćenje statusa i vremena završetka
-- Strategy pattern za određivanje prioriteta zadataka
+Each service is a standalone Spring Boot app. Start the Config Server first, then Auth, then the rest, and the Gateway last:
 
-### Booking Service (:8084)
-Rezervacije smještaja.
+```bash
+cd config-server && ./mvnw spring-boot:run
+cd auth-service && ./mvnw spring-boot:run
+# ...same for the other services
+cd gateway-service && ./mvnw spring-boot:run
+```
 
-**Entiteti:**
-- **Guest** - gosti (REGULAR ili CORPORATE sa podacima o firmi)
-- **Booking** - rezervacija sa statusom (PENDING → CONFIRMED → COMPLETED/CANCELLED)
-- **CancellationPolicy** - politike otkazivanja sa procentom povrata
-- **AddOnItem** - dodatne usluge
+Send requests through the gateway with a demo key from the seed data:
 
-**Funkcionalnosti:**
-- Kompletni booking lifecycle
-- Validacija dostupnosti (samo jedna aktivna rezervacija po jedinici)
-- Automatski izračun povrata pri otkazivanju
-- Istorija svih promjena statusa rezervacije
-- Podrška za korporativne goste
+```bash
+curl -H "X-API-KEY: admin-key-123" http://localhost:8080/...
+```
 
-### Finance Service (:8085)
-Fakturisanje i plaćanja.
+Each service uses its own in-memory H2 database (console at `/h2-console`), seeded on startup.
 
-**Entiteti:**
-- **Invoice** - faktura (PENDING → PAID/CANCELLED)
-- **Transaction** - transakcije plaćanja
-- **PaymentMethod** - načini plaćanja
-- **TaxRate** - poreske stope
+## Team
 
-**Funkcionalnosti:**
-- Generisanje faktura na osnovu rezervacija
-- Factory pattern za redovne vs. korporativne fakture
-- Strategy pattern za izračun poreza:
-  - StandardTaxStrategy - standardna stopa
-  - EcoFriendlyTaxStrategy - smanjena stopa za eco smještaj
-  - TourismTaxStrategy - turistička taksa
-- Praćenje transakcija plaćanja
-
-### Adventures Service (:8086)
-Avanturističke ture i aktivnosti.
-
-**Entiteti:**
-- **Adventure** - avantura sa težinom (LAKA, SREDNJA, TESKA)
-- **AdventureCategory** - kategorije (planinarenje, rafting, zip-line...)
-- **TimeSlot** - termini sa brojem slobodnih mjesta
-- **AdventureReview** - ocjene i recenzije
-- **GearRequirement** - potrebna oprema
-
-**Funkcionalnosti:**
-- Upravljanje avanturama sa kategorizacijom
-- Praćenje slobodnih mjesta po terminima
-- Sistem ocjenjivanja sa prosječnom ocjenom
-- Factory pattern za filtriranje
-- Strategy pattern za rangiranje (po cijeni, ocjeni)
-
-### Guides Service (:8087)
-Turistički vodiči.
-
-**Entiteti:**
-- **GuideProfile** - profil vodiča sa ocjenom
-- **Certification** - sertifikati sa rokom važenja
-- **Language** - jezici koje vodič govori
-
-**Funkcionalnosti:**
-- Upravljanje profilima vodiča
-- Praćenje sertifikata i njihove aktivnosti
-- Top vodiči po ocjeni
-- Filtriranje vodiča sa aktivnim sertifikatima
+- Anja Aprcović ([@anjaaprcovic7024](https://github.com/anjaaprcovic7024))
+- Boris Živanović
+- Luka Stoiljković
